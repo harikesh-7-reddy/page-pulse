@@ -1,123 +1,30 @@
 # Page Pulse
+Simple website audit tool using React, Express, Axios and Cheerio. Measures HTTP status, fetch time, metadata, H1 count, missing alt attributes and approximate word count from server-returned HTML (not rendered JavaScript).
 
-Page Pulse is a web application that analyzes a webpage and provides basic SEO and page health metrics.
+## Local development (Node 22.12+)
+Open two terminals in the repository root:
 
-## Features
-
-- HTTP Status Code
-- Response Time
-- Page Title
-- Meta Description
-- H1 Count
-- Images Missing Alt Text
-- Approximate Word Count
-- Error handling for:
-  - Invalid URLs
-  - Request timeouts
-  - Non-HTML pages
-
-## Tech Stack
-
-### Frontend
-- React
-- Vite
-
-### Backend
-- Node.js
-- Express
-- Axios
-- Cheerio
-
-## Project Structure
-
-```
-page-pulse/
-├── client/
-├── server/
-│   ├── routes/
-│   ├── utils/
-│   ├── tests/
-│   └── index.js
-└── README.md
+```sh
+npm ci --prefix server
+npm run dev --prefix server
 ```
 
-## Installation
-
-### Clone the repository
-
-```bash
-git clone <repository-url>
+```sh
+npm ci --prefix client
+npm run dev --prefix client
 ```
 
-### Backend
+Open the Vite URL printed in the terminal. Vite proxies `/api` to port 5000. Test with https://example.com.
 
-```bash
-cd server
-npm install
-npm run dev
+## Tests and build
+
+```sh
+npm test --prefix server
+npm run build --prefix client
 ```
 
-### Frontend
+## Vercel
+Import the repository with Root Directory set to the repository root (not client), Framework Preset Other, Node 22.x. Use the committed vercel.json settings. The API functions and frontend share the same origin; no API URL environment variable is needed. Redeploy and check `/api/health`, then audit example.com. Production deployment has not been verified in this environment.
 
-```bash
-cd client
-npm install
-npm run dev
-```
-
-## API
-
-### POST /api/audit
-
-Request
-
-```json
-{
-  "url": "https://example.com"
-}
-```
-
-Response
-
-```json
-{
-  "status": 200,
-  "responseTime": 312,
-  "title": "Example Domain",
-  "metaDescription": "...",
-  "h1Count": 1,
-  "missingAltImages": 2,
-  "wordCount": 215
-}
-```
-
-## Testing
-
-Run:
-
-```bash
-cd server
-npm test
-```
-
-## Design Decisions
-
-### 1. Separate Frontend and Backend
-
-React handles the user interface while Express handles webpage analysis. This keeps responsibilities separated and makes the application easier to maintain.
-
-### 2. Cheerio for HTML Parsing
-
-Cheerio provides fast server-side HTML parsing using a jQuery-like API, making it simple to extract SEO-related information.
-
-### 3. Modular Parser
-
-The HTML parsing logic is isolated in `parser.js`, making it reusable and easy to test independently.
-
-## Future Improvements
-
-- Lighthouse integration
-- SEO scoring
-- PDF report export
-- Historical audit tracking
-- Accessibility checks
+## Limitations
+Public IPv4 HTTP(S) targets only; private addresses, credentials and nonstandard ports are blocked. Redirects are validated, DNS lookup is restricted, responses are capped at 2 MiB and fetches have a time budget. Sites can block automated requests. Add platform rate limiting before high-volume public use. This is not a comprehensive accessibility or security scanner.
