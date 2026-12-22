@@ -26,7 +26,13 @@ export default function App() {
       const { data } = await auditWebsite(target);
       setResult({ ...data, url: target });
     } catch (err) {
-      setError(err.response?.data?.error || 'Unable to audit the website. Please try again.');
+      const error = err.response?.data?.error;
+
+setError(
+  typeof error === 'string'
+    ? error
+    : error?.message || 'Unable to audit the website. Please try again.'
+);
     } finally {
       setLoading(false);
     }
