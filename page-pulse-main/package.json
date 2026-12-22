@@ -1,0 +1,7 @@
+{
+  "name": "page-pulse",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  }
+}
